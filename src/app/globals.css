@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ocean-900: #0f172a;
+  --color-ocean-800: #1e293b;
+  --color-sand-500: #d4af37;
+  --color-sand-400: #f4c430;
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+
+  --animate-liquid: liquid 15s ease-in-out infinite;
+  --animate-glimmer: glimmer 3s linear infinite;
+
+  @keyframes liquid {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  @keyframes glimmer {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+}
+
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta: #E2725B;
+  --color-turquoise: #40E0D0;
+  --color-sun-yellow: #FFD700;
+  --color-agave-green: #006341; /* Official Mexico Green */
+  --color-mex-red: #C8102E;     /* Official Mexico Red */
+  --color-mex-black: #1A1A1A;
+  --color-mex-white: #FDFBF7;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #1A1A1A;
+    --text-primary: #FFFFFF;
+    --text-secondary: #94A3B8;
+    --glass-bg: rgba(26, 26, 26, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+
+  .light {
+    --bg-primary: #FDFBF7;
+    --text-primary: #1A1A1A;
+    --text-secondary: #475569;
+    --glass-bg: rgba(253, 251, 247, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.1);
+  }
+
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-primary)] selection:bg-terracotta selection:text-white font-sans transition-colors duration-300;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(226, 114, 91, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(64, 224, 208, 0.05) 0%, transparent 40%),
+      url("https://www.transparenttextures.com/patterns/stucco.png");
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-[var(--glass-bg)] backdrop-blur-xl border border-[var(--glass-border)] shadow-2xl;
+  }
+  
+  .mexican-card {
+    @apply relative overflow-hidden rounded-3xl transition-all duration-500 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(226,114,91,0.2)];
+    background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .text-gradient-mexican {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-terracotta via-sun-yellow to-turquoise;
+  }
+
+  .btn-mexican {
+    @apply px-8 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-mexican-primary {
+    @apply bg-terracotta text-white shadow-[0_10px_20px_rgba(226,114,91,0.3)] hover:shadow-[0_15px_30px_rgba(226,114,91,0.5)] hover:bg-[#ff866d];
+  }
+
+  .btn-mexican-outline {
+    @apply border-2 border-turquoise text-turquoise hover:bg-turquoise hover:text-mex-black;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-mex-black;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-terracotta/30 rounded-full hover:bg-terracotta/50;
+}
+
+.talavera-border {
+  position: relative;
+}
+.talavera-border::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-image: repeating-linear-gradient(45deg, #E2725B 0, #E2725B 10px, #40E0D0 10px, #40E0D0 20px, #FFD700 20px, #FFD700 30px);
+}
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(to right, #f4c430, #d4af37, #f4c430);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+  animation: glimmer 3s linear infinite;
+}
